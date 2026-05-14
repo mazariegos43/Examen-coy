@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NASA Business | About</title>
+
+<style>
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background-image:url("img/espacio1.jpeg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+}
+
+.navbar{
+background:rgba(0,0,0,.85);
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:60px;
+height:60px;
+border-radius:50%;
+}
+
+.logo h2{
+color:white;
+}
+
+.menu{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+}
+
+.menu a:hover{
+color:cyan;
+}
+
+.menu-toggle{
+display:none;
+background:none;
+border:none;
+font-size:30px;
+color:white;
+cursor:pointer;
+}
+
+#audioBtn{
+padding:10px;
+background:#0d6efd;
+border:none;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+#audioBtn:hover{
+background:#0a58ca;
+}
+
+.contenedor{
+width:90%;
+margin:auto;
+margin-top:40px;
+background:rgba(0,0,0,.65);
+padding:30px;
+border-radius:20px;
+line-height:35px;
+}
+
+.contenedor h1{
+text-align:center;
+margin-bottom:25px;
+font-size:50px;
+}
+
+.contenedor img{
+width:90%;
+max-width:850px;
+display:block;
+margin:auto;
+margin-top:30px;
+border-radius:20px;
+}
+
+.tarjetas{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.tarjeta{
+width:280px;
+padding:20px;
+background:rgba(255,255,255,.1);
+border-radius:20px;
+}
+
+@media(max-width:768px){
+
+.menu-toggle{
+display:block;
+}
+
+.menu{
+display:none;
+width:100%;
+flex-direction:column;
+text-align:center;
+margin-top:10px;
+}
+
+.menu.active{
+display:flex;
+}
+
+.contenedor h1{
+font-size:35px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+<source src="song/even horizon.mp3" type="audio/mpeg">
+</audio>
+
+<nav class="navbar">
+
+<div class="logo">
+<img src="img/nasa1.jpg">
+<h2>NASA BUSINESS</h2>
+</div>
+
+<button class="menu-toggle" id="menu-toggle">☰</button>
+
+<ul class="menu" id="menu">
+<li><a href="index.html">Inicio</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Servicios</a></li>
+<li><a href="carrito.html">Carrito 🛒</a></li>
+<li><a href="contact.html">Contacto</a></li>
+</ul>
+
+<button id="audioBtn">⏸ Música</button>
+
+</nav>
+
+<div class="contenedor">
+
+<h1>Sobre Nuestro Proyecto</h1>
+
+<p>
+El proyecto “Web Site Business” es una propuesta de desarrollo web enfocada en la creación de una plataforma empresarial moderna, diseñada para representar una empresa ficticia con apariencia profesional y funcionalidad real.
+</p>
+
+<p>
+Su principal objetivo es simular cómo una empresa puede presentarse en internet mediante un sitio web organizado, atractivo y fácil de usar para los usuarios. Este proyecto integra conocimientos de diseño, estructura y programación web.
+</p>
+
+<p>
+✔ Diseño Web responsivo adaptable a dispositivos móviles y computadoras<br>
+✔ Programación con HTML, CSS y JavaScript<br>
+✔ Experiencia de usuario optimizada (UX/UI)<br>
+✔ Navegación sencilla y moderna<br>
+✔ Integración de funciones como carrito y contacto<br>
+✔ Uso de multimedia como imágenes y música ambiental
+</p>
+
+<p>
+Además, este proyecto busca fortalecer habilidades en desarrollo web, permitiendo comprender cómo se estructura una página profesional desde cero. También simula un entorno empresarial real donde cada sección cumple una función específica dentro del sitio.
+</p>
+
+<p>
+La incorporación de elementos visuales como imágenes espaciales y música de fondo mejora la experiencia del usuario, haciendo que la página sea más atractiva e inmersiva.
+</p>
+
+<p>
+En conclusión, “NASA Business” representa un proyecto educativo que combina creatividad, tecnología y diseño para demostrar el funcionamiento básico de un sitio web empresarial moderno.
+</p>
+
+<img src="img/imagen6.jpg">
+
+<div class="tarjetas">
+
+<div class="tarjeta">
+<h2>Misión</h2>
+<p>Desarrollar soluciones digitales modernas que integren creatividad, tecnología y experiencia de usuario.</p>
+</div>
+
+<div class="tarjeta">
+<h2>Visión</h2>
+<p>Convertirse en un proyecto web innovador que represente calidad en diseño y desarrollo digital.</p>
+</div>
+
+<div class="tarjeta">
+<h2>Meta</h2>
+<p>Mejorar continuamente la experiencia digital aplicando conocimientos de programación y diseño web.</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("menu-toggle").onclick = () => {
+document.getElementById("menu").classList.toggle("active");
+};
+
+let audio = document.getElementById("musica");
+let boton = document.getElementById("audioBtn");
+
+window.onload = () => {
+audio.volume = 0.4;
+audio.play();
+};
+
+boton.onclick = () => {
+if(audio.paused){
+audio.play();
+boton.innerHTML = "⏸ Música";
+}else{
+audio.pause();
+boton.innerHTML = "▶ Música";
+}
+};
+
+</script>
+
+</body>
+</html>

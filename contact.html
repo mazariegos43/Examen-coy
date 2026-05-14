@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contacto | NASA Business</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background-image:url("img/espacio1.jpeg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+}
+
+.navbar{
+background:rgba(0,0,0,.85);
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:60px;
+height:60px;
+border-radius:50%;
+}
+
+.logo h2{
+color:white;
+}
+
+.menu{
+display:flex;
+list-style:none;
+gap:20px;
+}
+
+.menu li a{
+color:white;
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+}
+
+.menu li a:hover{
+color:cyan;
+}
+
+.menu-toggle{
+display:none;
+background:none;
+border:none;
+font-size:30px;
+color:white;
+cursor:pointer;
+}
+
+#audioBtn{
+padding:10px;
+background:#0d6efd;
+border:none;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+#audioBtn:hover{
+background:#0a58ca;
+}
+
+.contacto{
+width:90%;
+max-width:600px;
+margin:40px auto;
+background:rgba(0,0,0,.6);
+padding:25px;
+border-radius:20px;
+text-align:center;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0d6efd;
+border:none;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#0a58ca;
+}
+
+#mensaje{
+margin-top:15px;
+color:cyan;
+font-size:18px;
+}
+
+@media(max-width:768px){
+
+.menu-toggle{
+display:block;
+}
+
+.menu{
+display:none;
+width:100%;
+flex-direction:column;
+text-align:center;
+margin-top:15px;
+}
+
+.menu.active{
+display:flex;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+<source src="song/even horizon.mp3" type="audio/mpeg">
+</audio>
+
+<nav class="navbar">
+
+<div class="logo">
+<img src="img/nasa1.jpg">
+<h2>NASA BUSINESS</h2>
+</div>
+
+<button class="menu-toggle" id="menu-toggle">☰</button>
+
+<ul class="menu" id="menu">
+<li><a href="index.html">Inicio</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Servicios</a></li>
+<li><a href="carrito.html">Carrito 🛒</a></li>
+<li><a href="contact.html">Contacto</a></li>
+</ul>
+
+<button id="audioBtn">⏸ Música</button>
+
+</nav>
+
+<section class="contacto">
+
+<h2>Contacto NASA BUSINESS</h2>
+
+<form id="formulario">
+
+<input type="text" name="name" placeholder="Tu nombre" required>
+
+<input type="email" name="email" placeholder="Tu correo" required>
+
+<textarea name="message" rows="6" placeholder="Escribe tu mensaje" required></textarea>
+
+<button type="submit">Enviar mensaje</button>
+
+</form>
+
+<h3 id="mensaje"></h3>
+
+</section>
+
+<script>
+
+document.getElementById("menu-toggle").onclick = () => {
+document.getElementById("menu").classList.toggle("active");
+};
+
+let audio = document.getElementById("musica");
+let boton = document.getElementById("audioBtn");
+
+window.onload = () => {
+audio.volume = 0.4;
+audio.play();
+};
+
+boton.onclick = () => {
+if(audio.paused){
+audio.play();
+boton.innerHTML = "⏸ Música";
+}else{
+audio.pause();
+boton.innerHTML = "▶ Música";
+}
+};
+
+document.getElementById("formulario").addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+let datos = new FormData(this);
+
+try{
+
+await fetch("https://formspree.io/f/mgorakqr",{
+method:"POST",
+body:datos,
+headers:{
+'Accept':'application/json'
+}
+});
+
+document.getElementById("mensaje").innerHTML =
+"Mensaje enviado correctamente 🚀";
+
+this.reset();
+
+}catch{
+
+document.getElementById("mensaje").innerHTML =
+"Error al enviar ❌";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

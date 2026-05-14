@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NASA Business | Servicios</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background-image:url("img/espacio1.jpeg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+}
+
+.navbar{
+background:rgba(0,0,0,.85);
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:60px;
+height:60px;
+border-radius:50%;
+}
+
+.logo h2{
+color:white;
+}
+
+.menu{
+display:flex;
+list-style:none;
+gap:20px;
+}
+
+.menu li a{
+color:white;
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+}
+
+.menu li a:hover{
+color:cyan;
+}
+
+.menu-toggle{
+display:none;
+background:none;
+border:none;
+font-size:30px;
+color:white;
+cursor:pointer;
+}
+
+#audioBtn{
+padding:10px;
+background:#0d6efd;
+border:none;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+#audioBtn:hover{
+background:#0a58ca;
+}
+
+
+h1{
+text-align:center;
+margin:20px 0;
+}
+
+.contenedor{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.servicio{
+background:rgba(0,0,0,.65);
+padding:20px;
+border-radius:20px;
+border:1px solid rgba(0,255,255,.2);
+}
+
+.servicio img{
+width:100%;
+height:160px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:10px;
+}
+
+.precio{
+color:gold;
+font-size:22px;
+margin:10px 0;
+}
+
+.tipo{
+display:inline-block;
+padding:5px 10px;
+background:cyan;
+color:black;
+border-radius:10px;
+font-size:12px;
+margin-bottom:10px;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#0d6efd;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#0a58ca;
+}
+
+@media(max-width:768px){
+
+.menu-toggle{
+display:block;
+}
+
+.menu{
+display:none;
+width:100%;
+flex-direction:column;
+text-align:center;
+margin-top:15px;
+}
+
+.menu.active{
+display:flex;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+<source src="song/even horizon.mp3" type="audio/mpeg">
+</audio>
+
+<nav class="navbar">
+
+<div class="logo">
+<img src="img/nasa1.jpg">
+<h2>NASA BUSINESS</h2>
+</div>
+
+<button class="menu-toggle" id="menu-toggle">☰</button>
+
+<ul class="menu" id="menu">
+<li><a href="index.html">Inicio</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Servicios</a></li>
+<li><a href="carrito.html">Carrito 🛒</a></li>
+<li><a href="contact.html">Contacto</a></li>
+</ul>
+
+<button id="audioBtn">⏸ Música</button>
+
+</nav>
+
+<h1>🚀 SERVICIOS NASA BUSINESS</h1>
+
+<div class="contenedor">
+
+<div class="servicio">
+<span class="tipo">Simulación</span>
+<img src="img/imagen9.jpg">
+<h2>Simulación Orbital</h2>
+<p>Experiencia virtual espacial.</p>
+<div class="precio">Q 200</div>
+<button onclick="agregar('Simulación Orbital',200)">Contratar</button>
+</div>
+
+<div class="servicio">
+<span class="tipo">Educación</span>
+<img src="img/imagen10.jpg">
+<h2>Curso de Astronomía</h2>
+<p>Aprende sobre el universo.</p>
+<div class="precio">Q 150</div>
+<button onclick="agregar('Curso de Astronomía',150)">Contratar</button>
+</div>
+
+<div class="servicio">
+<span class="tipo">Consultoría</span>
+<img src="img/imagen11.jpg">
+<h2>Asesoría Espacial</h2>
+<p>Proyectos tecnológicos avanzados.</p>
+<div class="precio">Q 300</div>
+<button onclick="agregar('Asesoría Espacial',300)">Contratar</button>
+</div>
+
+<div class="servicio">
+<span class="tipo">Proyecto</span>
+<img src="img/imagen12.jpg">
+<h2>Misión Privada</h2>
+<p>Diseño de misiones espaciales.</p>
+<div class="precio">Q 500</div>
+<button onclick="agregar('Misión Privada',500)">Contratar</button>
+</div>
+
+</div>
+
+<script>
+
+function agregar(nombre,precio){
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+carrito.push({nombre,precio});
+localStorage.setItem("carrito",JSON.stringify(carrito));
+alert("Agregado al carrito 🚀");
+}
+
+document.getElementById("menu-toggle").onclick = () => {
+document.getElementById("menu").classList.toggle("active");
+};
+
+let audio = document.getElementById("musica");
+let boton = document.getElementById("audioBtn");
+
+window.onload = () => {
+audio.volume = 0.4;
+audio.play();
+};
+
+boton.onclick = () => {
+if(audio.paused){
+audio.play();
+boton.innerHTML = "⏸ Música";
+}else{
+audio.pause();
+boton.innerHTML = "▶ Música";
+}
+};
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Carrito NASA</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:url("img/espacio1.jpeg");
+background-size:cover;
+background-attachment:fixed;
+color:white;
+}
+
+.navbar{
+background:rgba(0,0,0,.85);
+padding:15px;
+text-align:center;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-weight:bold;
+}
+
+.contenedor{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+padding:30px;
+justify-content:center;
+}
+
+.caja{
+background:rgba(0,0,0,.75);
+padding:25px;
+border-radius:20px;
+width:350px;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+}
+
+textarea{
+height:100px;
+resize:none;
+}
+
+.servicio{
+padding:10px;
+border-bottom:1px solid gray;
+}
+
+.total{
+font-size:40px;
+color:gold;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0a58ca;
+}
+
+.metodo{
+background:#222;
+padding:10px;
+margin:5px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.metodo:hover{
+background:cyan;
+color:black;
+}
+
+.activo{
+background:green !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<a href="index.html">Inicio</a>
+<a href="services.html">Servicios</a>
+<a href="carrito.html">Carrito 🛒</a>
+<a href="contact.html">Contacto</a>
+</nav>
+
+<div class="contenedor">
+
+<div class="caja">
+
+<h2>Finalizar Servicio</h2>
+
+<form id="formulario">
+
+<input type="text" name="name" placeholder="Nombre" required>
+<input type="email" name="email" placeholder="Correo" required>
+
+<textarea name="message" placeholder="Detalles del servicio"></textarea>
+
+<input type="hidden" name="pedido" id="pedido">
+<input type="hidden" name="total" id="totalInput">
+<input type="hidden" name="metodo" id="metodoInput">
+
+<h3>Método de pago</h3>
+
+<div class="metodo" onclick="seleccionar(this,'Tarjeta 💳')">Tarjeta</div>
+<div class="metodo" onclick="seleccionar(this,'Transferencia 🏦')">Transferencia</div>
+<div class="metodo" onclick="seleccionar(this,'Contra entrega 💵')">Contra entrega</div>
+
+<br>
+
+<button type="submit">Confirmar 🚀</button>
+
+</form>
+
+</div>
+
+<div class="caja">
+
+<h2>Servicios seleccionados</h2>
+
+<div id="lista"></div>
+
+<h2>Total</h2>
+<div class="total">Q <span id="total">0</span></div>
+
+</div>
+
+</div>
+
+<script>
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+let metodo = "";
+
+function mostrar(){
+
+let lista = document.getElementById("lista");
+let total = 0;
+
+lista.innerHTML = "";
+
+carrito.forEach(p=>{
+
+total += p.precio;
+
+lista.innerHTML += `
+<div class="servicio">
+<h3>${p.nombre}</h3>
+<p>Q ${p.precio}</p>
+</div>
+`;
+
+});
+
+document.getElementById("total").innerText = total;
+
+document.getElementById("pedido").value =
+carrito.map(p=>p.nombre).join(", ");
+
+document.getElementById("totalInput").value = total;
+
+}
+
+mostrar();
+
+function seleccionar(el, tipo){
+
+document.querySelectorAll(".metodo")
+.forEach(e=>e.classList.remove("activo"));
+
+el.classList.add("activo");
+metodo = tipo;
+
+document.getElementById("metodoInput").value = tipo;
+
+}
+
+document.getElementById("formulario")
+.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+if(!metodo){
+alert("Selecciona método de pago");
+return;
+}
+
+let datos = new FormData(this);
+
+try{
+
+await fetch("https://formspree.io/f/mgorakqr",{
+method:"POST",
+body:datos,
+headers:{'Accept':'application/json'}
+});
+
+alert("Servicio enviado 🚀");
+
+localStorage.removeItem("carrito");
+carrito = [];
+mostrar();
+this.reset();
+
+}catch{
+
+alert("Error al enviar ❌");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
